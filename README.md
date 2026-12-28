@@ -28,13 +28,13 @@ Cada año en la operación renta (Abril), debes pagar:
 
 El impuesto a pagar depende de tus ingresos (mientras más ganas, mayor % de impuesto tendrás que pagar).
 
-Las cotizaciones obligatorias es un porcentaje de tu _sueldo imponible_. El porcentaje a pagar es lo que aparece en la siguiente tabla:
+Las cotizaciones obligatorias es un porcentaje de tu _sueldo imponible_. El porcentaje a pagar es lo que aparece en la siguiente tabla (operación renta 2027, por las rentas de 2026):
 
 | Item                                                                    | Porcentaje         |      
 |-------------------------------------------------------------------------|--------------------|
-| SEGURO DE INVALIDEZ Y SOBREVIVENCIA                                     | 1.53%              |
-| SEGURO DE LA LEY DE ACCIDENTES DEL TRABAJO Y ENFERMEDADES PROFESIONALES | 0.91%              |
-| SEGURO DE ACOMPAÑAMIENTO DE NIÑOS Y NIÑAS                               | 0.02%              |
+| SEGURO DE INVALIDEZ Y SOBREVIVENCIA                                     | 1.79%              |
+| SEGURO DE LA LEY DE ACCIDENTES DEL TRABAJO Y ENFERMEDADES PROFESIONALES | 0.90%              |
+| SEGURO DE ACOMPAÑAMIENTO DE NIÑOS Y NIÑAS                               | 0.03%              |
 | SALUD                                                                   | 7%                 |
 | PENSIONES                                                               | 10% + comision AFP |
 
@@ -66,7 +66,7 @@ Esto quiere decir que hace algunos supuestos:
 2. Que no tienes otras fuentes de ingreso (inversiones, sociedades, viviendas, etc).
 3. No tienes APV-B.
 4. Optas por cobertura TOTAL.
-5. 0.77 es la comisión de tu APF.
+5. 0.46 es la comisión de tu AFP.
 6. Tus gastos se calculan en base a "gastos supuestos" (30% de tu bruto)
 
 Estos supuestos son razonables para dar un estimado de lo que debes pagar al SII en la operación de renta (o de lo que recibirás como devolución).
@@ -90,11 +90,17 @@ Nota: las cotizaciones obligatorias se asumen dentro de `GASTOS`, así que no re
 
 ### Cotizaciones
 
-`COTIZACIONES = (19.46 + COMISION AFP)% de imponible`
+`COTIZACIONES = (19.72 + COMISION AFP)% de imponible`
 
-El imponible para las cotizaciones es distinto al de impuestos, y es igual al 80% de tu sueldo bruto ([fuente](http://www.sii.cl/ayudas/ayudas_por_servicios/2032-cp-2035.html)) hasta un máximo de 962,4UF anual ([fuente](https://www.spensiones.cl/portal/institucional/594/w3-article-13843.html)).
+El imponible para las cotizaciones es distinto al de impuestos, y es igual al 80% de tu sueldo bruto ([fuente](http://www.sii.cl/ayudas/ayudas_por_servicios/2032-cp-2035.html)) hasta un máximo de 1.080 UF anual para las rentas de 2026 (90 UF mensuales, [fuente](https://www.spensiones.cl/portal/institucional/594/w3-article-16921.html)).
 
-La calculadora usa comisión 0.77 (AFP Modelo) para hacer el cálculo.
+La calculadora usa comisión 0.46 (AFP Uno) para hacer el cálculo.
+
+## Año de la operación renta
+
+Los valores de cada año vienen de [tax-cl](https://github.com/muZk/tax-cl). La operación renta 2027 usa las rentas de 2026: retención de 15,25%, [UF del 31 de diciembre de 2026](https://www.sii.cl/valores_y_fechas/uf/uf2026.htm) ($41.678,50) y [SIS](https://www.spensiones.cl/portal/institucional/594/w3-propertyvalue-9917.html) de 1,79%. El 16% de retención es para las boletas emitidas en 2027, que se declaran en la operación renta 2028.
+
+Puedes elegir el año en la URL con `?year=`, de 2020 a 2027 (por ejemplo, `?income=1400000&year=2026`). Sin año, o con uno no soportado, se usa el del próximo año o el último disponible. Al agregar un año a tax-cl hay que subir `MAX_YEAR` en `src/years.js`.
 
 ## Extras
 

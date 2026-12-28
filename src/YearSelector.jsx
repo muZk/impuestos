@@ -1,10 +1,9 @@
 import React, { useState, useRef, useEffect } from "react";
+import { MAX_YEAR, MIN_YEAR } from "./years";
 
 function getAvailableYears() {
-  const currentYear = new Date().getFullYear();
-  // Show years from 2020 to next year
   const years = [];
-  for (let y = currentYear + 1; y >= 2020; y--) {
+  for (let y = MAX_YEAR; y >= MIN_YEAR; y--) {
     years.push(y);
   }
   return years;

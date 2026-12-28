@@ -4,32 +4,21 @@ import Emoji from "./Emoji";
 import Loading from "./Loading";
 import HeaderBar from "./HeaderBar";
 import YearSelector from "./YearSelector";
+import { configureInitialYear } from "./years";
 
 const Result = React.lazy(() => import("./Result"));
-configurarDeclaracion(getDefaultYear());
-
-function getDefaultYear() {
-  // Siempre nos importa la declaración renta del próximo año
-  return new Date().getFullYear() + 1
-}
 
 function App() {
   const [income, setIncome] = useState(1400000);
   const [showResults, setShowResults] = useState(false);
-  const [year, setYear] = useState(() => getDefaultYear());
+  const [year, setYear] = useState(configureInitialYear);
 
   useEffect(() => {
     const queryParams = new URLSearchParams(window.location.search);
     const incomeParam = parseInt(queryParams.get("income"));
-    const year = parseInt(queryParams.get("year"));
     if (incomeParam) {
       setIncome(incomeParam);
       setShowResults(true);
-    }
-
-    if (year) {
-      configurarDeclaracion(year);
-      setYear(year);
     }
   }, []);
 

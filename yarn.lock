@@ -8929,10 +8929,10 @@ tapable@^2.0.0, tapable@^2.2.0, tapable@^2.2.1, tapable@^2.3.0:
   resolved "https://registry.npmjs.org/tapable/-/tapable-2.3.0.tgz"
   integrity sha512-g9ljZiwki/LfxmQADO3dEY1CbpmXT5Hm2fJ+QaGKwSXUylMybePR7/67YW7jOrrvjEgL1Fmz5kzyAjWVWLlucg==
 
-tax-cl@^1.4.2:
-  version "1.4.2"
-  resolved "https://registry.npmjs.org/tax-cl/-/tax-cl-1.4.2.tgz"
-  integrity sha512-fZEz17HdpVAbUnp0xcSJNjOBx/HhLrM8eAOCeUJ3+Y10c72IG7dxR+j1YNSkHGJsdhIDwJKW4RwYI3RhHB797A==
+tax-cl@^1.5.2:
+  version "1.5.2"
+  resolved "https://registry.npmjs.org/tax-cl/-/tax-cl-1.5.2.tgz"
+  integrity sha512-vvRt97BeQyRdimi7SQ9s5t70LI7vTpM0h4EPLXJrWxijsrT/W4okeDyuULj550xZXaxfhJ8SLCSbU7FMmHnv4g==
 
 temp-dir@^2.0.0:
   version "2.0.0"
